@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <title>Sistem Terpadu KKKS 2026</title>
+    <style>
+        body { font-family: sans-serif; margin: 0; background-color: #f4f7f6; }
+        .tabs { display: flex; background: #1e3a8a; color: white; cursor: pointer; }
+        .tab { padding: 15px 25px; transition: 0.3s; }
+        .tab.active { background: #1e40af; font-weight: bold; }
+        .content { display: none; }
+        .content.active { display: block; }
+        iframe { width: 100%; height: 90vh; border: none; }
+    </style>
+</head>
+<body>
+
+    <div class="tabs">
+        <div class="tab" onclick="showTab(event, 'tab2')">Hitung Besar Iuran</div>
+        <div class="tab active" onclick="showTab(event, 'tab1')">Data Iuran Bayar</div>
+        <div class="tab" onclick="showTab(event, 'tab3')">Laporan Keuangan</div>
+    </div>
+
+    <div id="tab1" class="content active">
+        <iframe id="frame1"></iframe>
+    </div>
+
+    <div id="tab2" class="content">
+        <iframe id="frame2"></iframe>
+    </div>
+
+    <div id="tab3" class="content">
+        <iframe id="frame3"></iframe>
+    </div>
+
+    <script>
+        // Logika untuk menampilkan tab
+        function showTab(evt, tabId) {
+            document.querySelectorAll('.content').forEach(c => c.classList.remove('active'));
+            document.querySelectorAll('.tab').forEach(t => t.classList.remove('active'));
+            document.getElementById(tabId).classList.add('active');
+            evt.currentTarget.classList.add('active');
+        }
+
+        // Memuat konten asli ke dalam iframe
+        // Gunakan link atau path file asli Anda jika ingin memuat file terpisah
+        // Atau masukkan isi script asli ke dalam variabel di sini.
+        // Untuk saat ini, fungsi ini menyiapkan iframe untuk memuat file eksternal Anda:
+        document.getElementById('frame1').src = 'Data Bayar Iuran 2026.html';
+        document.getElementById('frame2').src = 'Data Besar Iuran 2026.html';
+        document.getElementById('frame3').src = 'Laporan Kas K3S Tanpa Rekap 2026.html';
+    </script>
+</body>
+</html>
